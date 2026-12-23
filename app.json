@@ -1,0 +1,33 @@
+{
+  "id": "8272a72b-5558-4e81-ab18-63505a35a112",
+  "name": "Copilot Credit Estimator",
+  "publisher": "GMSOFT DYNAMICS",
+  "version": "1.0.0.0",
+  "brief": "Estimate Copilot Credit cost for Business Central agents before you switch them on.",
+  "description": "Free estimator for Copilot Credit consumption of Business Central agents (Payables, Sales Order, Expense), MCP tool calls and planned custom agents, using the complexity-based rates that apply from January 2027.",
+  "privacyStatement": "https://gmsoft.co.uk",
+  "EULA": "https://opensource.org/license/mit",
+  "help": "https://www.insidebusinesscentral.com",
+  "url": "https://gmsoft.co.uk",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "26.0.0.0",
+  "application": "26.0.0.0",
+  "idRanges": [
+    {
+      "from": 50100,
+      "to": 50149
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "15.0",
+  "target": "Cloud",
+  "features": [
+    "NoImplicitWith",
+    "TranslationFile"
+  ]
+}

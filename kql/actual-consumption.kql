@@ -1,0 +1,26 @@
+// Actual Copilot Credits per agent and month, from Business Central telemetry (Application Insights).
+// Event RT0055 "AI Consumption Recorded":
+// https://learn.microsoft.com/dynamics365/business-central/dev-itpro/administration/telemetry-ai-consumption
+// Type the monthly totals into the "Actual Credits per Month" column of your scenario to compare with the estimate.
+traces
+| where timestamp > ago(90d)
+| where customDimensions.eventId == 'RT0055'
+| extend credits = todecimal(customDimensions.copilotCredits),
+         feature = tostring(customDimensions.featureName),
+         environment = tostring(customDimensions.environmentName),
+         company = tostring(customDimensions.companyName),
+         taskId = tostring(customDimensions.agentTaskId)
+| summarize credits = sum(credits), tasks = dcount(taskId) by month = startofmonth(timestamp), environment, company, feature
+| extend creditsPerTask = iff(tasks > 0, round(credits / tasks, 1), decimal(null)),
+         paygCostUsd = round(credits * 0.01, 2)
+| order by month desc, credits desc
+
+// Distribution of credits per task, to find your own light / medium / heavy mix.
+// Replace the feature name with the one you see in the first query.
+// traces
+// | where timestamp > ago(30d)
+// | where customDimensions.eventId == 'RT0055'
+// | where tostring(customDimensions.featureName) has 'Payables'
+// | summarize credits = sum(todecimal(customDimensions.copilotCredits)) by taskId = tostring(customDimensions.agentTaskId)
+// | summarize tasks = count(), p50 = percentile(credits, 50), p90 = percentile(credits, 90), max = max(credits)
+//   by band = case(credits <= 75, 'Light', credits <= 150, 'Medium', 'Heavy')
